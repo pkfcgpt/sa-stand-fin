@@ -1,0 +1,22 @@
+# Заготовка сценария «Предварительное кредитное решение» (FIN-01…FIN-04).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: pre-approval
+title: Предварительное кредитное решение
+feature_flag: FEATURE_PRE_APPROVAL        # off | pilot | on
+entity: application
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: SUBMITTED → PRE_APPROVED | MANUAL_REVIEW | DECLINED → FULL_APPLICATION
+states: [SUBMITTED, PRE_APPROVED]
+initial: SUBMITTED
+actions:
+  decide:                         # готовое действие: не переименовывайте его
+    from: [SUBMITTED]
+    to: PRE_APPROVED
+    roles: [system]
+    calls: scoring.check                # обращение к внешней системе
+    on_fail: SUBMITTED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [decide]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.

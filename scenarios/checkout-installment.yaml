@@ -1,0 +1,22 @@
+# Заготовка сценария «Рассрочка на checkout партнёра» (FIN-05…FIN-08).
+# Образец полностью описанного сценария — scenarios/_sample.yaml.
+scenario: checkout-installment
+title: Рассрочка на checkout партнёра
+feature_flag: FEATURE_CHECKOUT_INSTALLMENT        # off | pilot | on
+entity: installment
+# TODO(OM3-DEV): допишите состояния своего сценария (всего 2–3).
+# Подсказка: OFFERED → CHECKING → APPROVED | DECLINED → ACTIVE → CANCELLED
+states: [OFFERED, CHECKING]
+initial: OFFERED
+actions:
+  accept_offer:                         # готовое действие: не переименовывайте его
+    from: [OFFERED]
+    to: CHECKING
+    roles: [owner]
+    calls: scoring.quick_check                # обращение к внешней системе
+    on_fail: OFFERED               # если она недоступна — остаёмся в этом состоянии
+  # TODO(OM3-DEV): добавьте остальные действия. Для одного из них укажите
+  # guard: имя своего правила из app/rules.py
+audit: [accept_offer]
+# TODO(OM3-SEC): допишите в список audit события, которые должны попадать в журнал,
+# в том числе access_denied.
