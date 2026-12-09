@@ -1,0 +1,148 @@
+{
+  "domain": {
+    "name": "Финансовое приложение",
+    "title": "финансовое приложение: заявки, рассрочка, операции",
+    "partner": "внешние сервисы (скоринг и БКИ, checkout партнёра, push-уведомления)",
+    "service_roles": [
+      "operator",
+      "risk",
+      "antifraud"
+    ]
+  },
+  "users": [
+    {
+      "login": "client_a",
+      "name": "Арина — клиент, участник пилота",
+      "roles": [
+        "client"
+      ],
+      "pilot": true
+    },
+    {
+      "login": "client_b",
+      "name": "Богдан — клиент",
+      "roles": [
+        "client"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "operator",
+      "name": "Олег — оператор",
+      "roles": [
+        "operator"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "risk",
+      "name": "Рита — риск-аналитик",
+      "roles": [
+        "risk"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "antifraud",
+      "name": "Антон — антифрод",
+      "roles": [
+        "antifraud"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "partner_shop",
+      "name": "Магазин-партнёр",
+      "roles": [
+        "partner"
+      ],
+      "pilot": false
+    },
+    {
+      "login": "system",
+      "name": "Система",
+      "roles": [
+        "system"
+      ],
+      "pilot": false
+    }
+  ],
+  "items": [
+    {
+      "id": "SAMPLE-1",
+      "scenario": "sample-request",
+      "owner": "client_a",
+      "title": "Образец: заявка на справку (в пилоте)",
+      "state": "NEW",
+      "pilot": true,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "SAMPLE-2",
+      "scenario": "sample-request",
+      "owner": "client_b",
+      "title": "Образец: заявка на справку (не в пилоте)",
+      "state": "NEW",
+      "pilot": false,
+      "used": 0,
+      "limit": 1
+    },
+    {
+      "id": "AP-101",
+      "scenario": "pre-approval",
+      "owner": "client_a",
+      "title": "Анкета на кредит 300 000 ₽, заявленный доход 120 000 ₽",
+      "state": "SUBMITTED",
+      "pilot": true,
+      "amount": 300000
+    },
+    {
+      "id": "AP-102",
+      "scenario": "pre-approval",
+      "owner": "client_b",
+      "title": "Анкета на кредит 900 000 ₽, заявленный доход 80 000 ₽",
+      "state": "SUBMITTED",
+      "pilot": false,
+      "amount": 900000
+    },
+    {
+      "id": "IN-201",
+      "scenario": "checkout-installment",
+      "owner": "client_a",
+      "title": "Рассрочка на ноутбук 96 000 ₽ в магазине «Техно»",
+      "state": "OFFERED",
+      "pilot": true,
+      "amount": 96000
+    },
+    {
+      "id": "IN-202",
+      "scenario": "checkout-installment",
+      "owner": "client_b",
+      "title": "Рассрочка на диван 54 000 ₽ в магазине «Уют»",
+      "state": "OFFERED",
+      "pilot": false,
+      "amount": 54000
+    },
+    {
+      "id": "OP-301",
+      "scenario": "suspicious-op",
+      "owner": "client_a",
+      "title": "Перевод 48 000 ₽ на новый счёт, приостановлен",
+      "state": "HELD",
+      "pilot": true,
+      "amount": 48000,
+      "ttl_min": 10
+    },
+    {
+      "id": "OP-302",
+      "scenario": "suspicious-op",
+      "owner": "client_b",
+      "title": "Оплата 12 300 ₽ в зарубежном интернет-магазине, приостановлена",
+      "state": "HELD",
+      "pilot": false,
+      "amount": 12300,
+      "ttl_min": 10
+    }
+  ]
+}
